@@ -242,7 +242,7 @@ function currentLogin(req) {
 
 function requireLogin(req) {
   const login = currentLogin(req);
-  if (!login) throw new game.ApiError(401, 'NAO_AUTENTICADO', 'Please sign in to continue.');
+  if (!login) throw new game.ApiError(401, 'NAO_AUTENTICADO', 'Session missing or expired.');
   return login;
 }
 
