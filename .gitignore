@@ -1,7 +1,19 @@
+*.iml
 .gradle
 /local.properties
-/.idea/workspace.xml
 /.idea/libraries
+/.idea/modules.xml
 .DS_Store
 /build
 /captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# web port
+node_modules/
+web/node_modules/
+web/data/*.db
+web/data/*.db-wal
+web/data/*.db-shm
+npm-debug.log*

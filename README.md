@@ -2,6 +2,7 @@
 
 ## Table of Contents
 
+* __[Web port (playable in the browser)](#web-port-playable-in-the-browser)__
 * __[Introduction](#introduction)__
 * __[Resources applied in pokemon go clone](#resources-applied-in-pokemon-go-clone)__
 * __[Application features](#application-features)__
@@ -9,6 +10,30 @@
   * [Demonstration Video](#demonstration-video)
 * __[Technical Documentation](#technical-documentation)__
 * __[About](#about)__
+
+## Web port (playable in the browser)
+
+This repository now also contains a **complete web port** of the game, in [`web/`](web/README.md).
+It runs as a small Node.js server (zero npm dependencies, SQLite storage) with the same rules,
+assets and screens as the Android application:
+
+* register / sign in / sign out, with server-side accounts and persistent sessions;
+* live map with 300 m spawn radius, the original 6 common + 3 uncommon + 1 rare draw (plus the
+  legendary rule) refreshed every minute, and the 150 m capture range;
+* AR-style capture screen: camera preview, device motion parallax, ball throwing, explosion,
+  shakes and the original sound effects;
+* Pokédex with all 151 Pokémon, type colors, per-species counts and capture locations;
+* trainer profile with stats, capture map, original music per screen.
+
+```bash
+cd web
+npm start          # http://localhost:3000  (Node.js 22.5+, no npm install needed)
+```
+
+Docker deployment: `cd web && docker compose up -d` (database persisted in a volume).
+Full instructions, API reference and architecture notes are in **[web/README.md](web/README.md)**.
+
+---
 
 ## Introduction
 

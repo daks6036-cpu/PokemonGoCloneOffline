@@ -1,0 +1,16 @@
+{
+  "name": "pokemon-go-clone-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full web port of the Pokémon GO Clone (Offline) Android app: register, login, map spawns, AR capture, Pokédex, profile and capture map.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "dev": "LOG_REQUESTS=1 node --no-warnings server.js"
+  },
+  "keywords": ["pokemon", "game", "leaflet", "sqlite"],
+  "license": "MIT"
+}

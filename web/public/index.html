@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="Pokémon GO Clone (Offline) — web port. Walk, find and catch all 151 first-generation Pokémon." />
+  <title>Pokémon GO Clone · Web</title>
+  <link rel="icon" href="/assets/img/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/img/app-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pokémon GO" />
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="app" class="app-root" aria-live="polite"></div>
+  <div id="toast-root" class="toast-root" aria-live="assertive"></div>
+  <noscript>
+    <div class="noscript">This game needs JavaScript enabled.</div>
+  </noscript>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/audio.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/map.js"></script>
+  <script src="/js/capture.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

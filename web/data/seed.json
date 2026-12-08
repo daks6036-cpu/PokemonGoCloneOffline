@@ -1,0 +1,1707 @@
+{
+ "pokemon": [
+  {
+   "idPokemon": 1,
+   "nome": "Bulbasaur",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 2,
+   "nome": "Ivysaur",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 3,
+   "nome": "Venusaur",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 4,
+   "nome": "Charmander",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 5,
+   "nome": "Charmeleon",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 6,
+   "nome": "Charizard",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 7,
+   "nome": "Squirtle",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 8,
+   "nome": "Wartortle",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 9,
+   "nome": "Blastoise",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 10,
+   "nome": "Caterpie",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 11,
+   "nome": "Metapod",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 12,
+   "nome": "Butterfree",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 13,
+   "nome": "Weedle",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 14,
+   "nome": "Kakuna",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 15,
+   "nome": "Beedrill",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 16,
+   "nome": "Pidgey",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 17,
+   "nome": "Pidgeotto",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 18,
+   "nome": "Pidgeot",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 19,
+   "nome": "Rattata",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 20,
+   "nome": "Raticate",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 21,
+   "nome": "Spearow",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 22,
+   "nome": "Fearow",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 23,
+   "nome": "Ekans",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 24,
+   "nome": "Arbok",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 25,
+   "nome": "Pikachu",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 26,
+   "nome": "Raichu",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 27,
+   "nome": "Sandshrew",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 28,
+   "nome": "Sandslash",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 29,
+   "nome": "Nidoran Femea",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 30,
+   "nome": "Nidorina",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 31,
+   "nome": "Nidoqueen",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 32,
+   "nome": "Nidoran Macho",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 33,
+   "nome": "Nidorino",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 34,
+   "nome": "Nidoking",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 35,
+   "nome": "Clefairy",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 36,
+   "nome": "Clefable",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 37,
+   "nome": "Vulpix",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 38,
+   "nome": "Ninetales",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 39,
+   "nome": "Jigglypuff",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 40,
+   "nome": "Wigglytuff",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 41,
+   "nome": "Zubat",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 42,
+   "nome": "Golbat",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 43,
+   "nome": "Oddish",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 44,
+   "nome": "Gloom",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 45,
+   "nome": "Vileplume",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 46,
+   "nome": "Paras",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 47,
+   "nome": "Parasect",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 48,
+   "nome": "Venonat",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 49,
+   "nome": "Venomoth",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 50,
+   "nome": "Diglett",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 51,
+   "nome": "Dugtrio",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 52,
+   "nome": "Meowth",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 53,
+   "nome": "Persian",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 54,
+   "nome": "Psyduck",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 55,
+   "nome": "Golduck",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 56,
+   "nome": "Mankey",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 57,
+   "nome": "Primeape",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 58,
+   "nome": "Growlithe",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 59,
+   "nome": "Arcanine",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 60,
+   "nome": "Poliwag",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 61,
+   "nome": "Poliwhril",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 62,
+   "nome": "Poliwrath",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 63,
+   "nome": "Abra",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 64,
+   "nome": "Kadabra",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 65,
+   "nome": "Alakazam",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 66,
+   "nome": "Machop",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 67,
+   "nome": "Machoke",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 68,
+   "nome": "Machamp",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 69,
+   "nome": "Bellsprout",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 70,
+   "nome": "Weepinbell",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 71,
+   "nome": "Victreebel",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 72,
+   "nome": "Tentacool",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 73,
+   "nome": "Tentacruel",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 74,
+   "nome": "Geodude",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 75,
+   "nome": "Graveler",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 76,
+   "nome": "Golem",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 77,
+   "nome": "Ponyta",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 78,
+   "nome": "Rapidash",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 79,
+   "nome": "Slowpoke",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 80,
+   "nome": "Slowbro",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 81,
+   "nome": "Magnemite",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 82,
+   "nome": "Magneton",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 83,
+   "nome": "Farfetch'd",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 84,
+   "nome": "Doduo",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 85,
+   "nome": "Dodrio",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 86,
+   "nome": "Seel",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 87,
+   "nome": "Dewgong",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 88,
+   "nome": "Grimer",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 89,
+   "nome": "Muk",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 90,
+   "nome": "Shellder",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 91,
+   "nome": "Cloyster",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 92,
+   "nome": "Gastly",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 93,
+   "nome": "Haunter",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 94,
+   "nome": "Gengar",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 95,
+   "nome": "Onix",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 96,
+   "nome": "Drowzee",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 97,
+   "nome": "Hypno",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 98,
+   "nome": "Krabby",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 99,
+   "nome": "Kingler",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 100,
+   "nome": "Voltorb",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 101,
+   "nome": "Electrode",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 102,
+   "nome": "Exeggcute",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 103,
+   "nome": "Exeggutor",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 104,
+   "nome": "Cubone",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 105,
+   "nome": "Marowak",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 106,
+   "nome": "Hitmonlee",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 107,
+   "nome": "Hitmonchan",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 108,
+   "nome": "Lickitung",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 109,
+   "nome": "Koffing",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 110,
+   "nome": "Weezing",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 111,
+   "nome": "Rhyhorn",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 112,
+   "nome": "Rhydon",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 113,
+   "nome": "Chansey",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 114,
+   "nome": "Tangela",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 115,
+   "nome": "Kangaskhan",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 116,
+   "nome": "Horsea",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 117,
+   "nome": "Seadra",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 118,
+   "nome": "Goldeen",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 119,
+   "nome": "Seaking",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 120,
+   "nome": "Staryu",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 121,
+   "nome": "Starmie",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 122,
+   "nome": "Mr. Mime",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 123,
+   "nome": "Scyther",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 124,
+   "nome": "Jynx",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 125,
+   "nome": "Electabuzz",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 126,
+   "nome": "Magmar",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 127,
+   "nome": "Pinsir",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 128,
+   "nome": "Tauros",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 129,
+   "nome": "Magikarp",
+   "categoria": "C"
+  },
+  {
+   "idPokemon": 130,
+   "nome": "Gyarados",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 131,
+   "nome": "Lapras",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 132,
+   "nome": "Ditto",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 133,
+   "nome": "Eevee",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 134,
+   "nome": "Vaporeon",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 135,
+   "nome": "Jolteon",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 136,
+   "nome": "Flareon",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 137,
+   "nome": "Porygon",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 138,
+   "nome": "Omanyte",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 139,
+   "nome": "Omastar",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 140,
+   "nome": "Kabuto",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 141,
+   "nome": "Kabutops",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 142,
+   "nome": "Aerodactyl",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 143,
+   "nome": "Snorlax",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 144,
+   "nome": "Articuno",
+   "categoria": "L"
+  },
+  {
+   "idPokemon": 145,
+   "nome": "Zapdos",
+   "categoria": "L"
+  },
+  {
+   "idPokemon": 146,
+   "nome": "Moltres",
+   "categoria": "L"
+  },
+  {
+   "idPokemon": 147,
+   "nome": "Dratini",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 148,
+   "nome": "Dragonair",
+   "categoria": "I"
+  },
+  {
+   "idPokemon": 149,
+   "nome": "Dragonite",
+   "categoria": "R"
+  },
+  {
+   "idPokemon": 150,
+   "nome": "Mewtwo",
+   "categoria": "L"
+  },
+  {
+   "idPokemon": 151,
+   "nome": "Mew",
+   "categoria": "L"
+  }
+ ],
+ "tipos": [
+  {
+   "idTipo": 1,
+   "nome": "Normal"
+  },
+  {
+   "idTipo": 2,
+   "nome": "Fire"
+  },
+  {
+   "idTipo": 3,
+   "nome": "Fighting"
+  },
+  {
+   "idTipo": 4,
+   "nome": "Water"
+  },
+  {
+   "idTipo": 5,
+   "nome": "Flying"
+  },
+  {
+   "idTipo": 6,
+   "nome": "Grass"
+  },
+  {
+   "idTipo": 7,
+   "nome": "Poison"
+  },
+  {
+   "idTipo": 8,
+   "nome": "Electric"
+  },
+  {
+   "idTipo": 9,
+   "nome": "Ground"
+  },
+  {
+   "idTipo": 10,
+   "nome": "Psychic"
+  },
+  {
+   "idTipo": 11,
+   "nome": "Rock"
+  },
+  {
+   "idTipo": 12,
+   "nome": "Ice"
+  },
+  {
+   "idTipo": 13,
+   "nome": "Bug"
+  },
+  {
+   "idTipo": 14,
+   "nome": "Dragon"
+  },
+  {
+   "idTipo": 15,
+   "nome": "Ghost"
+  },
+  {
+   "idTipo": 16,
+   "nome": "Dark"
+  },
+  {
+   "idTipo": 17,
+   "nome": "Steel"
+  },
+  {
+   "idTipo": 18,
+   "nome": "Fairy"
+  }
+ ],
+ "pokemontipo": [
+  {
+   "idPokemon": 16,
+   "idTipo": 1
+  },
+  {
+   "idPokemon": 17,
+   "idTipo": 1
+  },
+  {
+   "idPokemon": 18,
+   "idTipo": 1
+  },
+  {
+   "idPokemon": 19,
+   "idTipo": 1
+  },
+  {
+   "idPokemon": 20,
+   "idTipo": 1
+  },
+  {
+   "idPokemon": 21,
+   "idTipo": 1
+  },
+  {
+   "idPokemon": 22,
+   "idTipo": 1
+  },
+  {
+   "idPokemon": 39,
+   "idTipo": 1
+  },
+  {
+   "idPokemon": 40,
+   "idTipo": 1
+  },
+  {
+   "idPokemon": 52,
+   "idTipo": 1
+  },
+  {
+   "idPokemon": 53,
+   "idTipo": 1
+  },
+  {
+   "idPokemon": 83,
+   "idTipo": 1
+  },
+  {
+   "idPokemon": 84,
+   "idTipo": 1
+  },
+  {
+   "idPokemon": 85,
+   "idTipo": 1
+  },
+  {
+   "idPokemon": 108,
+   "idTipo": 1
+  },
+  {
+   "idPokemon": 113,
+   "idTipo": 1
+  },
+  {
+   "idPokemon": 115,
+   "idTipo": 1
+  },
+  {
+   "idPokemon": 128,
+   "idTipo": 1
+  },
+  {
+   "idPokemon": 132,
+   "idTipo": 1
+  },
+  {
+   "idPokemon": 133,
+   "idTipo": 1
+  },
+  {
+   "idPokemon": 137,
+   "idTipo": 1
+  },
+  {
+   "idPokemon": 143,
+   "idTipo": 1
+  },
+  {
+   "idPokemon": 4,
+   "idTipo": 2
+  },
+  {
+   "idPokemon": 5,
+   "idTipo": 2
+  },
+  {
+   "idPokemon": 6,
+   "idTipo": 2
+  },
+  {
+   "idPokemon": 37,
+   "idTipo": 2
+  },
+  {
+   "idPokemon": 38,
+   "idTipo": 2
+  },
+  {
+   "idPokemon": 58,
+   "idTipo": 2
+  },
+  {
+   "idPokemon": 59,
+   "idTipo": 2
+  },
+  {
+   "idPokemon": 77,
+   "idTipo": 2
+  },
+  {
+   "idPokemon": 78,
+   "idTipo": 2
+  },
+  {
+   "idPokemon": 126,
+   "idTipo": 2
+  },
+  {
+   "idPokemon": 136,
+   "idTipo": 2
+  },
+  {
+   "idPokemon": 146,
+   "idTipo": 2
+  },
+  {
+   "idPokemon": 56,
+   "idTipo": 3
+  },
+  {
+   "idPokemon": 57,
+   "idTipo": 3
+  },
+  {
+   "idPokemon": 62,
+   "idTipo": 3
+  },
+  {
+   "idPokemon": 66,
+   "idTipo": 3
+  },
+  {
+   "idPokemon": 67,
+   "idTipo": 3
+  },
+  {
+   "idPokemon": 68,
+   "idTipo": 3
+  },
+  {
+   "idPokemon": 106,
+   "idTipo": 3
+  },
+  {
+   "idPokemon": 107,
+   "idTipo": 3
+  },
+  {
+   "idPokemon": 7,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 8,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 9,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 54,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 55,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 60,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 61,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 62,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 72,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 73,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 79,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 80,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 86,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 87,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 90,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 91,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 98,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 99,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 116,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 117,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 118,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 119,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 120,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 121,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 129,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 130,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 131,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 134,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 138,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 139,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 140,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 141,
+   "idTipo": 4
+  },
+  {
+   "idPokemon": 6,
+   "idTipo": 5
+  },
+  {
+   "idPokemon": 12,
+   "idTipo": 5
+  },
+  {
+   "idPokemon": 16,
+   "idTipo": 5
+  },
+  {
+   "idPokemon": 17,
+   "idTipo": 5
+  },
+  {
+   "idPokemon": 18,
+   "idTipo": 5
+  },
+  {
+   "idPokemon": 21,
+   "idTipo": 5
+  },
+  {
+   "idPokemon": 22,
+   "idTipo": 5
+  },
+  {
+   "idPokemon": 41,
+   "idTipo": 5
+  },
+  {
+   "idPokemon": 42,
+   "idTipo": 5
+  },
+  {
+   "idPokemon": 83,
+   "idTipo": 5
+  },
+  {
+   "idPokemon": 84,
+   "idTipo": 5
+  },
+  {
+   "idPokemon": 85,
+   "idTipo": 5
+  },
+  {
+   "idPokemon": 123,
+   "idTipo": 5
+  },
+  {
+   "idPokemon": 130,
+   "idTipo": 5
+  },
+  {
+   "idPokemon": 142,
+   "idTipo": 5
+  },
+  {
+   "idPokemon": 144,
+   "idTipo": 5
+  },
+  {
+   "idPokemon": 145,
+   "idTipo": 5
+  },
+  {
+   "idPokemon": 146,
+   "idTipo": 5
+  },
+  {
+   "idPokemon": 149,
+   "idTipo": 5
+  },
+  {
+   "idPokemon": 1,
+   "idTipo": 6
+  },
+  {
+   "idPokemon": 2,
+   "idTipo": 6
+  },
+  {
+   "idPokemon": 3,
+   "idTipo": 6
+  },
+  {
+   "idPokemon": 43,
+   "idTipo": 6
+  },
+  {
+   "idPokemon": 44,
+   "idTipo": 6
+  },
+  {
+   "idPokemon": 45,
+   "idTipo": 6
+  },
+  {
+   "idPokemon": 46,
+   "idTipo": 6
+  },
+  {
+   "idPokemon": 47,
+   "idTipo": 6
+  },
+  {
+   "idPokemon": 69,
+   "idTipo": 6
+  },
+  {
+   "idPokemon": 70,
+   "idTipo": 6
+  },
+  {
+   "idPokemon": 71,
+   "idTipo": 6
+  },
+  {
+   "idPokemon": 102,
+   "idTipo": 6
+  },
+  {
+   "idPokemon": 103,
+   "idTipo": 6
+  },
+  {
+   "idPokemon": 114,
+   "idTipo": 6
+  },
+  {
+   "idPokemon": 1,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 2,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 3,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 13,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 14,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 15,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 23,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 24,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 29,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 30,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 31,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 32,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 33,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 34,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 41,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 42,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 43,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 44,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 45,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 48,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 49,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 69,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 70,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 71,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 72,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 73,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 88,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 89,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 92,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 93,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 94,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 109,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 110,
+   "idTipo": 7
+  },
+  {
+   "idPokemon": 25,
+   "idTipo": 8
+  },
+  {
+   "idPokemon": 26,
+   "idTipo": 8
+  },
+  {
+   "idPokemon": 81,
+   "idTipo": 8
+  },
+  {
+   "idPokemon": 82,
+   "idTipo": 8
+  },
+  {
+   "idPokemon": 100,
+   "idTipo": 8
+  },
+  {
+   "idPokemon": 101,
+   "idTipo": 8
+  },
+  {
+   "idPokemon": 125,
+   "idTipo": 8
+  },
+  {
+   "idPokemon": 135,
+   "idTipo": 8
+  },
+  {
+   "idPokemon": 145,
+   "idTipo": 8
+  },
+  {
+   "idPokemon": 27,
+   "idTipo": 9
+  },
+  {
+   "idPokemon": 28,
+   "idTipo": 9
+  },
+  {
+   "idPokemon": 31,
+   "idTipo": 9
+  },
+  {
+   "idPokemon": 34,
+   "idTipo": 9
+  },
+  {
+   "idPokemon": 50,
+   "idTipo": 9
+  },
+  {
+   "idPokemon": 51,
+   "idTipo": 9
+  },
+  {
+   "idPokemon": 74,
+   "idTipo": 9
+  },
+  {
+   "idPokemon": 75,
+   "idTipo": 9
+  },
+  {
+   "idPokemon": 76,
+   "idTipo": 9
+  },
+  {
+   "idPokemon": 95,
+   "idTipo": 9
+  },
+  {
+   "idPokemon": 104,
+   "idTipo": 9
+  },
+  {
+   "idPokemon": 105,
+   "idTipo": 9
+  },
+  {
+   "idPokemon": 111,
+   "idTipo": 9
+  },
+  {
+   "idPokemon": 112,
+   "idTipo": 9
+  },
+  {
+   "idPokemon": 63,
+   "idTipo": 10
+  },
+  {
+   "idPokemon": 64,
+   "idTipo": 10
+  },
+  {
+   "idPokemon": 65,
+   "idTipo": 10
+  },
+  {
+   "idPokemon": 79,
+   "idTipo": 10
+  },
+  {
+   "idPokemon": 80,
+   "idTipo": 10
+  },
+  {
+   "idPokemon": 96,
+   "idTipo": 10
+  },
+  {
+   "idPokemon": 97,
+   "idTipo": 10
+  },
+  {
+   "idPokemon": 102,
+   "idTipo": 10
+  },
+  {
+   "idPokemon": 103,
+   "idTipo": 10
+  },
+  {
+   "idPokemon": 121,
+   "idTipo": 10
+  },
+  {
+   "idPokemon": 122,
+   "idTipo": 10
+  },
+  {
+   "idPokemon": 124,
+   "idTipo": 10
+  },
+  {
+   "idPokemon": 150,
+   "idTipo": 10
+  },
+  {
+   "idPokemon": 151,
+   "idTipo": 10
+  },
+  {
+   "idPokemon": 74,
+   "idTipo": 11
+  },
+  {
+   "idPokemon": 75,
+   "idTipo": 11
+  },
+  {
+   "idPokemon": 76,
+   "idTipo": 11
+  },
+  {
+   "idPokemon": 95,
+   "idTipo": 11
+  },
+  {
+   "idPokemon": 111,
+   "idTipo": 11
+  },
+  {
+   "idPokemon": 112,
+   "idTipo": 11
+  },
+  {
+   "idPokemon": 138,
+   "idTipo": 11
+  },
+  {
+   "idPokemon": 139,
+   "idTipo": 11
+  },
+  {
+   "idPokemon": 140,
+   "idTipo": 11
+  },
+  {
+   "idPokemon": 141,
+   "idTipo": 11
+  },
+  {
+   "idPokemon": 142,
+   "idTipo": 11
+  },
+  {
+   "idPokemon": 87,
+   "idTipo": 12
+  },
+  {
+   "idPokemon": 91,
+   "idTipo": 12
+  },
+  {
+   "idPokemon": 124,
+   "idTipo": 12
+  },
+  {
+   "idPokemon": 131,
+   "idTipo": 12
+  },
+  {
+   "idPokemon": 144,
+   "idTipo": 12
+  },
+  {
+   "idPokemon": 10,
+   "idTipo": 13
+  },
+  {
+   "idPokemon": 11,
+   "idTipo": 13
+  },
+  {
+   "idPokemon": 12,
+   "idTipo": 13
+  },
+  {
+   "idPokemon": 13,
+   "idTipo": 13
+  },
+  {
+   "idPokemon": 14,
+   "idTipo": 13
+  },
+  {
+   "idPokemon": 15,
+   "idTipo": 13
+  },
+  {
+   "idPokemon": 46,
+   "idTipo": 13
+  },
+  {
+   "idPokemon": 47,
+   "idTipo": 13
+  },
+  {
+   "idPokemon": 48,
+   "idTipo": 13
+  },
+  {
+   "idPokemon": 49,
+   "idTipo": 13
+  },
+  {
+   "idPokemon": 123,
+   "idTipo": 13
+  },
+  {
+   "idPokemon": 127,
+   "idTipo": 13
+  },
+  {
+   "idPokemon": 147,
+   "idTipo": 14
+  },
+  {
+   "idPokemon": 148,
+   "idTipo": 14
+  },
+  {
+   "idPokemon": 149,
+   "idTipo": 14
+  },
+  {
+   "idPokemon": 92,
+   "idTipo": 15
+  },
+  {
+   "idPokemon": 93,
+   "idTipo": 15
+  },
+  {
+   "idPokemon": 94,
+   "idTipo": 15
+  },
+  {
+   "idPokemon": 81,
+   "idTipo": 17
+  },
+  {
+   "idPokemon": 82,
+   "idTipo": 17
+  },
+  {
+   "idPokemon": 35,
+   "idTipo": 18
+  },
+  {
+   "idPokemon": 36,
+   "idTipo": 18
+  },
+  {
+   "idPokemon": 39,
+   "idTipo": 18
+  },
+  {
+   "idPokemon": 40,
+   "idTipo": 18
+  },
+  {
+   "idPokemon": 122,
+   "idTipo": 18
+  }
+ ]
+}

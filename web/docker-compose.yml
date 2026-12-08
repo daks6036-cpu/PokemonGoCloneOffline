@@ -1,0 +1,17 @@
+services:
+  pokemon-go:
+    build: .
+    image: pokemon-go-clone-web
+    container_name: pokemon-go-clone
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      HOST: 0.0.0.0
+      DATA_DIR: /data
+    volumes:
+      - pokemon_data:/data
+    restart: unless-stopped
+
+volumes:
+  pokemon_data:

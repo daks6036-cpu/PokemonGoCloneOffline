@@ -1,0 +1,14 @@
+{
+  "name": "Pokémon GO Clone · Web",
+  "short_name": "Pokémon GO",
+  "description": "Walk, discover and catch all 151 first-generation Pokémon. Web port of the offline Android game.",
+  "start_url": "/#/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070c16",
+  "theme_color": "#0b1220",
+  "icons": [
+    { "src": "/assets/img/app-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
