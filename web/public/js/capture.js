@@ -48,6 +48,11 @@
     let stream = null;
     let destroyed = false;
 
+    const onResize = () => {
+      layoutBall();
+      applyTransform();
+    };
+
     async function startCamera() {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
       try {
@@ -381,6 +386,7 @@
       destroyed = true;
       if (stream) stream.getTracks().forEach((t) => t.stop());
       window.removeEventListener('deviceorientation', onOrientation);
+      window.removeEventListener('resize', onResize);
       document.removeEventListener('pgo:mutedchange', onMuteChange);
       audio.stopMusic();
     }
@@ -404,10 +410,7 @@
       }
       document.addEventListener('pgo:mutedchange', onMuteChange);
       setTimeout(() => hint.classList.add('fade'), 7000);
-      window.addEventListener('resize', () => {
-        layoutBall();
-        applyTransform();
-      });
+      window.addEventListener('resize', onResize);
       if (p.categoria === 'L') {
         toast('A legendary Pokémon appeared!', 'success', 2600);
       }
