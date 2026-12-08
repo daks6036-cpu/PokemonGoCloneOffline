@@ -17,7 +17,7 @@ This repository now also contains a **complete web port** of the game, in [`web/
 It runs as a small Node.js server (zero npm dependencies, SQLite storage) with the same rules,
 assets and screens as the Android application:
 
-* register / sign in / sign out, with server-side accounts and persistent sessions;
+* starts instantly — no sign-in required (a guest trainer is created automatically; named accounts are optional);
 * live map with 300 m spawn radius, the original 6 common + 3 uncommon + 1 rare draw (plus the
   legendary rule) refreshed every minute, and the 150 m capture range;
 * AR-style capture screen: camera preview, device motion parallax, ball throwing, explosion,

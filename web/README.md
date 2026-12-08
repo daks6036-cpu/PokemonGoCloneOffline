@@ -2,11 +2,22 @@
 
 A **full working web port** of the [Pokémon GO Clone (Offline)](../README.md) Android app, running as a
 real client/server game. It is not a mock-up: every feature of the Android app is implemented and
-playable in the browser, and accounts/captures are persisted in a SQLite database on the server.
+playable in the browser, and trainers/captures are persisted in a SQLite database on the server.
 
 ```
-Register / Sign in  →  map with live spawns  →  AR capture screen  →  Pokédex / profile / capture map
+Open  →  trainer is created automatically  →  map with live spawns  →  AR capture  →  Pokédex / profile
 ```
+
+**No sign-in required.** The first page load creates a guest trainer on the server and drops you
+straight into the world. Optional named accounts still exist for people who want a fixed username:
+
+```text
+Profile → "Use an existing trainer account"   (sign in)
+Profile → "Start a brand new trainer"          (fresh guest)
+Login screen → "Play now — no sign-in needed"
+```
+
+Abandoned guest trainers (no session, no captures, older than 12 h) are pruned automatically.
 
 ## What was ported
 
@@ -113,8 +124,8 @@ Health check: `GET /api/health` → `{"status":"ok", ...}`.
 ## API
 
 All JSON. Authentication accepts an `Authorization: Bearer <token>` header (returned as `token` by
-`register`/`login`, stored by the client) or the `pgo_session` cookie — `health`, `config`,
-`register` and `login` need no session. The token is what keeps the game authenticated when the page
+`guest`/`register`/`login`, stored by the client) or the `pgo_session` cookie — `health`, `config`,
+`guest`, `register` and `login` need no session. The token is what keeps the game authenticated when the page
 runs inside an iframe where third-party cookies are blocked.
 
 | Method | Path | Description |
@@ -122,6 +133,7 @@ runs inside an iframe where third-party cookies are blocked.
 | `GET` | `/api/health` | Status, version, trainer/capture counters |
 | `GET` | `/api/config` | Radii, refresh interval, category map |
 | `POST` | `/api/register` | `{nome, login, senha, sexo}` → creates trainer, returns session `token` |
+| `POST` | `/api/guest` | Starts a guest trainer → `{user, stats, token}` (no body) |
 | `POST` | `/api/login` | `{login, senha}` → `{user, stats, token}` + session cookie |
 | `POST` | `/api/logout` | Destroys the session |
 | `GET` | `/api/me` | Current trainer and stats |
@@ -162,8 +174,9 @@ in front of the API works.
 
 * Spawns, catches and accounts are handled by the server, so progress survives reloads, devices and
   browser restarts — unlike the original, which kept everything in on-device SQLite.
-* Sessions use a bearer token first and a cookie second. An expired/blocked session is handled once:
-  the client clears its state, shows a single notice and returns to the sign-in screen (no loops).
+* Sessions use a bearer token first and a cookie second, and the game never requires signing in: a
+  guest trainer is created on first load and silently recreated if a session is rejected, so no
+  screen can get stuck asking for credentials.
 * The original redraws spawns every **1 minute** (`intervaloEntreSorteiosEmMinutos = 1` in
   `MapActivity`); the README of the Android project mentions 3 minutes. The port follows the code.
 * AR capture uses the browser camera plus device-motion parallax instead of the native

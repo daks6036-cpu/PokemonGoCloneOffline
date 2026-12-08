@@ -161,9 +161,57 @@ function publicUser(login) {
     foto: row.foto,
     dtCadastro: row.dtCadastro,
     temSessao: row.temSessao,
+    convidado: row.login.startsWith('guest_'),
     avatar: row.sexo === 'M' ? '/assets/img/trainer-m.webp' : '/assets/img/trainer-f.webp',
     avatarPequeno: row.sexo === 'M' ? '/assets/img/male_profile.png' : '/assets/img/female_profile.png',
   };
+}
+
+/* ------------------------------------------------------------------ */
+/* guest trainers                                                     */
+/* ------------------------------------------------------------------ */
+
+/** Creates a throw-away trainer so the game starts with no sign-in step. */
+function createGuestTrainer() {
+  let login;
+  do {
+    login = `guest_${crypto.randomBytes(5).toString('hex')}`;
+  } while (db.prepare('SELECT 1 FROM usuario WHERE login = ?').get(login));
+
+  const nome = `Trainer ${crypto.randomInt(1000, 10000)}`;
+  const sexo = crypto.randomInt(0, 2) === 0 ? 'M' : 'F';
+  // Guests get an unguessable password: unlike a real account they can never be
+  // signed into by name, they only live in the browser session that created them.
+  const senha = auth.hashPassword(crypto.randomBytes(24).toString('hex'));
+
+  db.prepare(`INSERT INTO usuario (login, senha, nome, sexo, foto, dtCadastro, temSessao)
+              VALUES (?, ?, ?, ?, '', ?, 'SIM')`)
+    .run(login, senha, nome, sexo, game.formatDate());
+
+  return { login, token: auth.createSession(login) };
+}
+
+function parseBrDate(value) {
+  const m = /^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2}):(\d{2})$/.exec(String(value || ''));
+  if (!m) return null;
+  return new Date(+m[3], +m[2] - 1, +m[1], +m[4], +m[5], +m[6]);
+}
+
+/** Drops abandoned guest trainers (no session, no captures, older than 12 h). */
+function pruneGuests() {
+  const cutoff = Date.now() - 12 * 60 * 60 * 1000;
+  const guests = db.prepare("SELECT login, dtCadastro FROM usuario WHERE login GLOB 'guest_*'").all();
+  let removed = 0;
+  for (const guest of guests) {
+    const created = parseBrDate(guest.dtCadastro);
+    if (!created || created.getTime() > cutoff) continue;
+    const sessions = db.prepare('SELECT COUNT(*) AS n FROM sessao WHERE login = ?').get(guest.login).n;
+    const captures = db.prepare('SELECT COUNT(*) AS n FROM pokemonusuario WHERE login = ?').get(guest.login).n;
+    if (sessions > 0 || captures > 0) continue;
+    db.prepare('DELETE FROM usuario WHERE login = ?').run(guest.login);
+    removed += 1;
+  }
+  if (removed) console.log(`[guests] pruned ${removed} abandoned guest trainer(s)`);
 }
 
 function bearerToken(req) {
@@ -276,6 +324,19 @@ route('GET', /^\/api\/config$/, async (req, res) => {
     refreshSeconds: 60,
     categories: { C: 'common', I: 'uncommon', R: 'rare', L: 'legendary' },
   });
+});
+
+route('POST', /^\/api\/guest$/, async (req, res) => {
+  rateLimit(req, 'guest', 60);
+  const guest = createGuestTrainer();
+  game.clearSpawns(guest.login);
+  console.log(`[guest] started ${guest.login}`);
+  json(res, 201, {
+    user: publicUser(guest.login),
+    stats: game.trainerStats(guest.login),
+    token: guest.token,
+    convidado: true,
+  }, { 'Set-Cookie': auth.sessionCookie(guest.token, cookieOptions(req)) });
 });
 
 route('POST', /^\/api\/register$/, async (req, res) => {
@@ -448,5 +509,7 @@ process.on('SIGTERM', () => shutdown('SIGTERM'));
 process.on('SIGINT', () => shutdown('SIGINT'));
 
 setInterval(auth.pruneSessions, 60 * 60 * 1000).unref();
+setInterval(pruneGuests, 6 * 60 * 60 * 1000).unref();
+pruneGuests();
 
 module.exports = server;

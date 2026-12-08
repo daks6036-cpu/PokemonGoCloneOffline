@@ -1,6 +1,6 @@
 {
   "name": "pokemon-go-clone-web",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Full web port of the Pok\u00e9mon GO Clone (Offline) Android app: register, login, map spawns, AR capture, Pok\u00e9dex, profile and capture map.",
   "main": "server.js",

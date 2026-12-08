@@ -37,8 +37,8 @@
 
   const ROUTES = [
     { name: 'splash', re: /^\/$/, view: splashView, redirectIfLogged: true },
-    { name: 'login', re: /^\/login$/, view: loginView, public: true, guestOnly: true },
-    { name: 'register', re: /^\/register$/, view: registerView, public: true, guestOnly: true },
+    { name: 'login', re: /^\/login$/, view: loginView, public: true },
+    { name: 'register', re: /^\/register$/, view: registerView, public: true },
     { name: 'map', re: /^\/map$/, view: mapView },
     { name: 'capture', re: /^\/capture\/([0-9a-fA-F-]{8,})$/, view: captureView },
     { name: 'profile', re: /^\/profile$/, view: profileView },
@@ -132,13 +132,39 @@
     toast(message, 'error', 3800);
   }
 
+  let guestRequest = null;
+
   /**
-   * A 401 means the stored session is gone. Clear it *before* navigating so the
-   * login route's guard cannot bounce us back to the map (that caused an
-   * endless "please sign in" loop), and only notify once.
+   * Starts a server-side trainer without any form: the game is always playable.
+   * Re-uses an in-flight request so several 401s cannot create several trainers.
    */
-  function handleSessionExpired() {
+  async function ensureSession() {
+    if (state.user) return true;
+    if (!guestRequest) {
+      guestRequest = api.guest()
+        .then((data) => {
+          setSession(data);
+          return true;
+        })
+        .catch((err) => {
+          console.warn('could not start a trainer', err);
+          return false;
+        })
+        .finally(() => { guestRequest = null; });
+    }
+    return guestRequest;
+  }
+
+  /**
+   * A 401 means the stored session is gone. Instead of showing a sign-in screen
+   * (which used to loop and spam notices), a fresh trainer is started silently
+   * and the current screen simply reloads its data.
+   */
+  async function handleSessionExpired() {
     const now = Date.now();
+    if (now - expiryHandledAt < 4000) return;
+    expiryHandledAt = now;
+
     api.clearToken();
     state.user = null;
     state.stats = null;
@@ -146,10 +172,19 @@
     state.pos = null;
     state.posSource = 'gps';
     audio.stopAll();
-    if (now - expiryHandledAt < 5000) return;
-    expiryHandledAt = now;
-    toast('Your session expired. Please sign in again.', 'error', 4200);
-    if ((location.hash || '') !== '#/login') go('/login', { replace: true });
+
+    const ok = await ensureSession();
+    if (!ok) {
+      toastErrorOnce('Could not reach the game server. Retrying…');
+      return;
+    }
+    if (!state.ready) return;
+    if ((location.hash || '') === '#/login' || (location.hash || '') === '#/register') {
+      go('/map', { replace: true });
+      return;
+    }
+    // Re-render the current screen with the new trainer.
+    route();
   }
 
   /** Returns true when the error was handled as an expired session. */
@@ -234,7 +269,7 @@
       clearTimeout(timer);
       audio.unlock();
       intro = audio.play('splash', { volume: 0.55 });
-      go(state.user ? '/map' : '/login');
+      go('/map');
     };
 
     const el = h('div', { class: 'splash' },
@@ -252,7 +287,7 @@
       h('p', { class: 'splash-version' }, `v${PGO.version || '1.0.0'} · 151 Pokémon · local server`));
 
     el.addEventListener('pointerdown', () => audio.unlock());
-    timer = setTimeout(start, 4200);
+    timer = setTimeout(start, 2600);
     onCleanup(() => {
       clearTimeout(timer);
       if (intro) intro.pause();
@@ -291,7 +326,20 @@
       error,
       h('div', { class: 'auth-actions' },
         submitBtn,
-        h('button', { class: 'btn btn-ghost btn-block', type: 'button', onclick: () => go('/register') }, 'Create a new account')),
+        h('button', {
+          class: 'btn btn-ghost btn-block',
+          type: 'button',
+          onclick: async () => {
+            const ok = await ensureSession();
+            if (ok) go('/map');
+            else toast('Could not reach the game server.', 'error');
+          },
+        }, 'Play now — no sign-in needed'),
+        h('button', {
+          class: 'btn btn-ghost btn-block',
+          type: 'button',
+          onclick: () => go('/register'),
+        }, 'Create a named account')),
       h('div', { class: 'auth-links' },
         h('button', { class: 'linklike', type: 'button', onclick: () => helpSheet() }, 'How to play'),
         h('button', { class: 'linklike', type: 'button', onclick: () => go('/') }, 'Back to splash')));
@@ -317,9 +365,11 @@
 
     const card = h('div', { class: 'auth-card' },
       brand(),
+      h('p', { class: 'small muted', style: { margin: '0 0 6px' } },
+        'Optional: sign in only to continue an existing account. You can always play without one.'),
       form,
       h('p', { class: 'small muted center', style: { marginTop: '14px' } },
-        'Your progress is stored in the game server database.'));
+        'Progress is stored in the game server database.'));
 
     setTimeout(() => userInput.focus(), 250);
     return { el: authScreen(card) };
@@ -412,7 +462,7 @@
     const trainerChip = h('div', { class: 'trainer-chip' },
       h('img', { src: state.user.avatarPequeno, alt: '' }),
       h('div', { class: 'who' },
-        h('strong', null, state.user.login),
+        h('strong', null, state.user.nome),
         statsChip));
 
     const topActions = h('div', { class: 'top-actions' },
@@ -819,12 +869,13 @@
     function renderProfile(stats) {
       const user = state.user;
       const byCat = stats.porCategoria || {};
+      const guest = Boolean(user.convidado);
       const hero = h('div', { class: 'profile-hero' },
         h('div', { class: 'avatar-wrap' }, h('img', { src: user.avatar, alt: user.nome })),
         h('div', { class: 'who' },
-          h('div', { class: 'kicker' }, user.sexo === 'M' ? 'Male trainer' : 'Female trainer'),
+          h('div', { class: 'kicker' }, guest ? 'Guest trainer' : (user.sexo === 'M' ? 'Male trainer' : 'Female trainer')),
           h('h2', null, user.nome),
-          h('div', { class: 'handle' }, `@${user.login}`),
+          h('div', { class: 'handle' }, guest ? 'Play saved automatically on this server' : `@${user.login}`),
           h('div', { class: 'since' }, `Trainer since ${user.dtCadastro}`)));
 
       const statGrid = h('div', { class: 'stat-grid' },
@@ -852,33 +903,51 @@
         h('div', { class: 'row-buttons' },
           h('button', { class: 'btn btn-ghost btn-block', type: 'button', onclick: () => go('/pokedex') }, 'Open Pokédex'),
           h('button', { class: 'btn btn-ghost btn-block', type: 'button', onclick: () => go('/captures') }, 'Capture locations map'),
-          h('button', { class: 'btn btn-danger btn-block', type: 'button', onclick: confirmLogout }, 'Sign out')));
+          h('button', {
+            class: 'btn btn-ghost btn-block',
+            type: 'button',
+            onclick: () => go('/login'),
+          }, guest ? 'Use an existing trainer account' : 'Switch trainer'),
+          h('button', {
+            class: 'btn btn-danger btn-block',
+            type: 'button',
+            onclick: confirmLogout,
+          }, guest ? 'Start a brand new trainer' : 'Start over as a guest')));
 
       return h('div', null, hero, statGrid, h('div', { class: 'panel' }, progress), rarity, actions);
     }
 
     function confirmLogout() {
+      const guest = Boolean(state.user && state.user.convidado);
       const body = h('div', null,
-        h('p', { class: 'muted', style: { marginTop: '0' } }, 'Your progress stays saved on this server.'),
+        h('p', { class: 'muted', style: { marginTop: '0' } },
+          guest
+            ? 'A fresh guest trainer will be created. Your current progress stays saved on this server.'
+            : 'You will continue as a new guest trainer. Your account keeps all of its progress.'),
         h('div', { class: 'row-buttons' },
           h('button', {
             class: 'btn btn-danger btn-block',
             type: 'button',
             onclick: async () => {
               try { await api.logout(); } catch { /* ignore */ }
-              audio.stopAll();
+              api.clearToken();
               state.user = null;
               state.stats = null;
               state.spawns = [];
               state.pos = null;
-              state.posSource = 'gps';
+              audio.stopAll();
               close();
-              go('/login', { replace: true });
-              toast('Signed out. See you soon!', 'info');
+              const ok = await ensureSession();
+              if (!ok) {
+                toast('Could not reach the game server.', 'error');
+                return;
+              }
+              toast('A new trainer is ready.', 'success', 2400);
+              go('/map', { replace: true });
             },
-          }, 'Sign out'),
+          }, guest ? 'Create new trainer' : 'Continue as guest'),
           h('button', { class: 'btn btn-ghost btn-block', type: 'button', onclick: () => close() }, 'Cancel')));
-      const close = sheet({ title: 'Sign out?', body });
+      const close = sheet({ title: guest ? 'Start a brand new trainer?' : 'Start over as a guest?', body });
     }
 
     load();
@@ -1180,11 +1249,12 @@
     } catch { /* server still reachable via other endpoints */ }
 
     await refreshSession();
+
+    // No sign-in wall: if there is no session (or it was rejected), start a
+    // trainer automatically and go straight into the world.
+    if (!state.user) await ensureSession();
+
     state.ready = true;
-    if (state.user && (location.hash === '' || location.hash === '#/' || location.hash === '#/login')) {
-      go('/map', { replace: true });
-      return;
-    }
     if (!location.hash) location.replace('#/');
     route();
   }

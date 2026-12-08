@@ -84,6 +84,11 @@
     setToken,
     clearToken,
     me: () => request('/api/me'),
+    guest: async () => {
+      const data = await request('/api/guest', { method: 'POST', body: {}, auth: false });
+      if (data.token) setToken(data.token);
+      return data;
+    },
     login: async (login, senha) => {
       const data = await request('/api/login', { method: 'POST', body: { login, senha }, auth: false });
       if (data.token) setToken(data.token);
