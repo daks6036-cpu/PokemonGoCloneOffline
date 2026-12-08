@@ -320,6 +320,11 @@
       await request;
 
       if (failure) {
+        if (failure.status === 401) {
+          // The session handler takes over and returns to the login screen.
+          busy = false;
+          return;
+        }
         pokemonEl.classList.remove('hit');
         ball.classList.remove('thrown');
         ball.style.zIndex = '60';

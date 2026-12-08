@@ -12,7 +12,7 @@ Register / Sign in  →  map with live spawns  →  AR capture screen  →  Pok�
 
 | Android app (Java) | Web port |
 | --- | --- |
-| `CadastrarActivity`, `LoginActivity`, `Usuario`, `ControladoraFachadaSingleton.loginUser/cadastrarUser` | `POST /api/register`, `POST /api/login`, scrypt-hashed passwords, HTTP-only session cookie (replaces the `temSessao` flag) |
+| `CadastrarActivity`, `LoginActivity`, `Usuario`, `ControladoraFachadaSingleton.loginUser/cadastrarUser` | `POST /api/register`, `POST /api/login`, scrypt-hashed passwords, HTTP-only session cookie **plus bearer-token fallback** (works when the page is embedded in an iframe and cookies are blocked) |
 | `SplashActivity` + `abertura2.ogg` | Animated splash screen with the original loading GIF and intro sound |
 | `MapActivity` — 300 m spawn radius, 6 common / 3 uncommon / 1 rare (+ legendary rule), redraw every minute, 150 m battle radius, trainer avatar, D-pad | Leaflet map with satellite/street layers, server-side spawn engine (`lib/game.js`), live distance labels, walking controls, GPS support |
 | `CapturaActivity` — camera background, gyroscope movement, drag the Pokémon, throw the Poké Ball, explosion, 3 shakes, success sound | `js/capture.js`: `getUserMedia` camera preview, `deviceorientation` parallax (plus drag), physical ball throw with collision detection, explosion/shake/success sequence |
@@ -112,14 +112,17 @@ Health check: `GET /api/health` → `{"status":"ok", ...}`.
 
 ## API
 
-All JSON, cookie-authenticated except `health`, `config`, `register`, `login`.
+All JSON. Authentication accepts an `Authorization: Bearer <token>` header (returned as `token` by
+`register`/`login`, stored by the client) or the `pgo_session` cookie — `health`, `config`,
+`register` and `login` need no session. The token is what keeps the game authenticated when the page
+runs inside an iframe where third-party cookies are blocked.
 
 | Method | Path | Description |
 | --- | --- | --- |
 | `GET` | `/api/health` | Status, version, trainer/capture counters |
 | `GET` | `/api/config` | Radii, refresh interval, category map |
-| `POST` | `/api/register` | `{nome, login, senha, sexo}` → creates trainer + session |
-| `POST` | `/api/login` | `{login, senha}` → session cookie |
+| `POST` | `/api/register` | `{nome, login, senha, sexo}` → creates trainer, returns session `token` |
+| `POST` | `/api/login` | `{login, senha}` → `{user, stats, token}` + session cookie |
 | `POST` | `/api/logout` | Destroys the session |
 | `GET` | `/api/me` | Current trainer and stats |
 | `GET` | `/api/pokedex` | All 151 Pokémon with per-trainer capture counts |
@@ -159,6 +162,8 @@ in front of the API works.
 
 * Spawns, catches and accounts are handled by the server, so progress survives reloads, devices and
   browser restarts — unlike the original, which kept everything in on-device SQLite.
+* Sessions use a bearer token first and a cookie second. An expired/blocked session is handled once:
+  the client clears its state, shows a single notice and returns to the sign-in screen (no loops).
 * The original redraws spawns every **1 minute** (`intervaloEntreSorteiosEmMinutos = 1` in
   `MapActivity`); the README of the Android project mentions 3 minutes. The port follows the code.
 * AR capture uses the browser camera plus device-motion parallax instead of the native

@@ -13,12 +13,41 @@
     }
   }
 
+  const TOKEN_KEY = 'pgo_token';
+  let memoryToken = null;
+
+  function storedToken() {
+    try {
+      return window.localStorage.getItem(TOKEN_KEY);
+    } catch {
+      return null; // storage can be unavailable (private mode / sandboxed iframe)
+    }
+  }
+
+  function getToken() {
+    return memoryToken || storedToken();
+  }
+
+  function setToken(token) {
+    memoryToken = token || null;
+    try {
+      if (token) window.localStorage.setItem(TOKEN_KEY, token);
+      else window.localStorage.removeItem(TOKEN_KEY);
+    } catch { /* keep the in-memory token */ }
+  }
+
+  function clearToken() {
+    setToken(null);
+  }
+
   async function request(path, options = {}) {
     const opts = {
       method: options.method || 'GET',
       credentials: 'same-origin',
       headers: { Accept: 'application/json' },
     };
+    const token = getToken();
+    if (token) opts.headers.Authorization = `Bearer ${token}`;
     if (options.body !== undefined) {
       opts.headers['Content-Type'] = 'application/json';
       opts.body = JSON.stringify(options.body);
@@ -39,6 +68,11 @@
       }
     }
     if (!response.ok) {
+      // Notify the app once when an authenticated request loses its session, so
+      // it can clear state and return to the login screen instead of looping.
+      if (response.status === 401 && options.auth !== false && getToken()) {
+        document.dispatchEvent(new CustomEvent('pgo:unauthorized'));
+      }
       throw new ApiError(response.status, payload.error || 'ERRO', payload.message || `Request failed (${response.status})`, payload);
     }
     return payload;
@@ -46,10 +80,27 @@
 
   PGO.ApiError = ApiError;
   PGO.api = {
+    getToken,
+    setToken,
+    clearToken,
     me: () => request('/api/me'),
-    login: (login, senha) => request('/api/login', { method: 'POST', body: { login, senha } }),
-    register: (data) => request('/api/register', { method: 'POST', body: data }),
-    logout: () => request('/api/logout', { method: 'POST', body: {} }),
+    login: async (login, senha) => {
+      const data = await request('/api/login', { method: 'POST', body: { login, senha }, auth: false });
+      if (data.token) setToken(data.token);
+      return data;
+    },
+    register: async (payload) => {
+      const data = await request('/api/register', { method: 'POST', body: payload, auth: false });
+      if (data.token) setToken(data.token);
+      return data;
+    },
+    logout: async () => {
+      try {
+        return await request('/api/logout', { method: 'POST', body: {} });
+      } finally {
+        clearToken();
+      }
+    },
     config: () => request('/api/config'),
     health: () => request('/api/health'),
     pokedex: () => request('/api/pokedex'),

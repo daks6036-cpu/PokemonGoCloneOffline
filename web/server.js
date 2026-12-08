@@ -166,9 +166,30 @@ function publicUser(login) {
   };
 }
 
-function currentLogin(req) {
+function bearerToken(req) {
+  const header = req.headers.authorization || '';
+  const match = /^Bearer\s+([A-Za-z0-9._-]+)$/i.exec(header.trim());
+  return match ? match[1] : null;
+}
+
+function cookieToken(req) {
   const cookies = auth.parseCookies(req.headers.cookie);
-  return auth.getSessionLogin(cookies[auth.COOKIE_NAME]);
+  return cookies[auth.COOKIE_NAME] || null;
+}
+
+/**
+ * Sessions work with either an `Authorization: Bearer <token>` header or the
+ * HttpOnly cookie. Tokens are the fallback that keeps the game working when the
+ * page runs inside an iframe where cookies are blocked (third-party cookie
+ * policies), which otherwise caused an endless "please sign in" loop.
+ */
+function currentLogin(req) {
+  const bearer = bearerToken(req);
+  if (bearer) {
+    const login = auth.getSessionLogin(bearer);
+    if (login) return login;
+  }
+  return auth.getSessionLogin(cookieToken(req));
 }
 
 function requireLogin(req) {
@@ -273,6 +294,7 @@ route('POST', /^\/api\/register$/, async (req, res) => {
   json(res, 201, {
     user: publicUser(login),
     stats: game.trainerStats(login),
+    token,
   }, { 'Set-Cookie': auth.sessionCookie(token, cookieOptions(req)) });
 });
 
@@ -293,14 +315,15 @@ route('POST', /^\/api\/login$/, async (req, res) => {
   json(res, 200, {
     user: publicUser(row.login),
     stats: game.trainerStats(row.login),
+    token,
   }, { 'Set-Cookie': auth.sessionCookie(token, cookieOptions(req)) });
 });
 
 route('POST', /^\/api\/logout$/, async (req, res) => {
-  const cookies = auth.parseCookies(req.headers.cookie);
-  const login = auth.getSessionLogin(cookies[auth.COOKIE_NAME]);
-  auth.destroySession(cookies[auth.COOKIE_NAME]);
-  if (login) game.clearSpawns(login);
+  const candidates = [bearerToken(req), cookieToken(req)].filter(Boolean);
+  const logins = new Set(candidates.map((token) => auth.getSessionLogin(token)).filter(Boolean));
+  for (const token of candidates) auth.destroySession(token);
+  for (const login of logins) game.clearSpawns(login);
   json(res, 200, { ok: true }, { 'Set-Cookie': auth.clearCookie() });
 });
 

@@ -71,8 +71,12 @@ function parseCookies(header = '') {
 }
 
 function sessionCookie(token, { maxAgeMs = SESSION_TTL_MS, secure = false } = {}) {
-  return `${COOKIE_NAME}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${Math.floor(maxAgeMs / 1000)}` +
-    (secure ? '; Secure' : '');
+  // HTTPS origins may be embedded in an iframe (preview panels, dashboards), so
+  // the cookie must be SameSite=None to be sent on cross-site subrequests.
+  // SameSite=None is only valid together with Secure, hence the http fallback.
+  const sameSite = secure ? 'None' : 'Lax';
+  return `${COOKIE_NAME}=${token}; Path=/; HttpOnly; SameSite=${sameSite}; ` +
+    `Max-Age=${Math.floor(maxAgeMs / 1000)}` + (secure ? '; Secure' : '');
 }
 
 function clearCookie() {

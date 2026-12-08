@@ -119,6 +119,50 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* error / session handling                                            */
+  /* ------------------------------------------------------------------ */
+
+  let lastErrorToast = { message: '', at: 0 };
+  let expiryHandledAt = 0;
+
+  function toastErrorOnce(message) {
+    const now = Date.now();
+    if (message === lastErrorToast.message && now - lastErrorToast.at < 8000) return;
+    lastErrorToast = { message, at: now };
+    toast(message, 'error', 3800);
+  }
+
+  /**
+   * A 401 means the stored session is gone. Clear it *before* navigating so the
+   * login route's guard cannot bounce us back to the map (that caused an
+   * endless "please sign in" loop), and only notify once.
+   */
+  function handleSessionExpired() {
+    const now = Date.now();
+    api.clearToken();
+    state.user = null;
+    state.stats = null;
+    state.spawns = [];
+    state.pos = null;
+    state.posSource = 'gps';
+    audio.stopAll();
+    if (now - expiryHandledAt < 5000) return;
+    expiryHandledAt = now;
+    toast('Your session expired. Please sign in again.', 'error', 4200);
+    if ((location.hash || '') !== '#/login') go('/login', { replace: true });
+  }
+
+  /** Returns true when the error was handled as an expired session. */
+  function handleApiError(err, { silent = false } = {}) {
+    if (err && err.status === 401) {
+      handleSessionExpired();
+      return true;
+    }
+    if (!silent) toastErrorOnce((err && err.message) || 'Request failed.');
+    return false;
+  }
+
+  /* ------------------------------------------------------------------ */
   /* shared bits                                                         */
   /* ------------------------------------------------------------------ */
 
@@ -584,8 +628,7 @@
           toast(`${data.aparecimentos.length} Pokémon nearby. Tap one within 150 m to catch it!`, 'info', 4200);
         }
       } catch (err) {
-        if (!silent) toast(err.message, 'error', 4000);
-        if (err.status === 401) go('/login');
+        handleApiError(err, { silent });
       } finally {
         loading = false;
         if (showLoader) setTimeout(() => loader.classList.remove('show'), 260);
@@ -766,7 +809,7 @@
         setSession(data);
         stats = data.stats;
       } catch (err) {
-        if (err.status === 401) return go('/login');
+        if (handleApiError(err)) return;
       }
       if (destroyed) return;
       loading.remove();
@@ -949,7 +992,8 @@
         progressLabel.textContent = `${data.stats.especiesUnicas}/${data.stats.totalEspecies}`;
         render();
       } catch (err) {
-        if (err.status === 401) return go('/login');
+        if (handleApiError(err)) return;
+        if (destroyed) return;
         gridWrap.innerHTML = '';
         gridWrap.appendChild(h('div', { class: 'empty' },
           h('h3', null, 'Could not load the Pokédex'),
@@ -1010,7 +1054,8 @@
 
         body.append(hero, stats, info);
       } catch (err) {
-        if (err.status === 401) return go('/login');
+        if (handleApiError(err)) return;
+        if (destroyed) return;
         body.innerHTML = '';
         body.appendChild(h('div', { class: 'empty' },
           h('h3', null, 'Pokémon not found'),
@@ -1080,7 +1125,8 @@
             h('button', { class: 'btn btn-primary btn-block', onclick: () => go('/map') }, 'Find Pokémon'))));
         }
       } catch (err) {
-        if (err.status === 401) return go('/login');
+        if (handleApiError(err)) return;
+        if (destroyed) return;
         subtitle.textContent = err.message;
       }
     }
@@ -1123,6 +1169,7 @@
 
   async function boot() {
     window.addEventListener('hashchange', route);
+    window.addEventListener('pgo:unauthorized', () => handleSessionExpired());
     window.addEventListener('unhandledrejection', (e) => {
       console.warn('Unhandled promise rejection', e.reason);
       if (e.reason && e.reason.message) toast(e.reason.message, 'error');
